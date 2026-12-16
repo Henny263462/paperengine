@@ -18,8 +18,10 @@ param()
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 
+# A simple function (no param block), so flags like -p reach cargo untouched
+# instead of being matched against PowerShell's common parameters.
 function Invoke-Cargo {
-    param([Parameter(ValueFromRemainingArguments)][string[]]$CargoArgs)
+    $CargoArgs = [string[]]$args
     Write-Host "> cargo $($CargoArgs -join ' ')" -ForegroundColor DarkGray
     & cargo @CargoArgs
     if ($LASTEXITCODE -ne 0) { throw "cargo $($CargoArgs -join ' ') failed with exit code $LASTEXITCODE" }
