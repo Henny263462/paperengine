@@ -1,0 +1,26 @@
+[package]
+name = "paperengine-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+paperengine-core.workspace = true
+anyhow.workspace = true
+log.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+image.workspace = true
+windows.workspace = true
+winit = "0.30"
+wgpu = { version = "30", default-features = false, features = ["dx12", "wgsl", "glsl"] }
+pollster = "0.4"
+bytemuck = { version = "1", features = ["derive"] }
+wry = "0.58"
+tray-icon = "0.28"
+cpal = "0.17"
+raw-window-handle = "0.6"
+
+[[bin]]
+name = "paperengine-engine"
+path = "src/main.rs"

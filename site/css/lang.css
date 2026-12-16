@@ -1,0 +1,45 @@
+/* Language switch in the nav, and the bits that belong to it */
+.lang {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+}
+
+.lang button {
+  height: 26px;
+  min-width: 34px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--fg-3);
+  font: 600 12px/1 var(--font);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.lang button:hover {
+  color: var(--fg);
+}
+
+.lang button[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--fg);
+}
+
+.lang button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Hide the page for the few ms until German is swapped in, so English never flashes. */
+.lang-pending body {
+  visibility: hidden;
+}
+
+/* Settings sits at the bottom of the mock sidebar, like in the app. */
+.app__side .app__foot {
+  margin-top: auto;
+}

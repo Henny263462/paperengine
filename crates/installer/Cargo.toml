@@ -1,0 +1,27 @@
+[package]
+name = "paperengine-installer"
+description = "PaperEngine Setup: per-user installer and uninstaller"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+build = "build/main.rs"
+
+[[bin]]
+name = "PaperEngine-Setup"
+path = "src/main.rs"
+
+[features]
+# Development only: `--shots <dir>` renders every page headlessly to PNG.
+shots = ["dep:png"]
+
+[dependencies]
+rust-glass = "0.4"
+zstd = { version = "0.13", default-features = false }
+png = { version = "0.18", optional = true }
+serde_json.workspace = true
+windows = { workspace = true, features = ["Win32_System_Diagnostics_ToolHelp", "Win32_Storage_FileSystem"] }
+
+[build-dependencies]
+zstd = { version = "0.13", default-features = false, features = ["zstdmt"] }
+resvg = { version = "0.45", default-features = false, features = ["text", "system-fonts"] }
+embed-resource = "3"
